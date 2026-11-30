@@ -38,20 +38,10 @@ export function allExams(): Exam[] {
   const root = process.cwd();
   const out: Exam[] = [];
   const used = new Set<string>();
-  // Portafolio público = solo lo que está visible en el sitio actual (data/portafolio.json).
-  // Para volver al catálogo completo (API + funcionales) define FULL_CATALOG=1 al compilar.
-  const vp = path.join(root, 'data/portafolio.json');
-  if (!process.env.FULL_CATALOG && fs.existsSync(vp)) {
-    for (const e of JSON.parse(fs.readFileSync(vp, 'utf8'))) {
-      let s = slugify(e.nombre); if (used.has(s)) s = `${s}-${slugify(DEPTS[e.dept] || e.dept)}`; used.add(s);
-      out.push({ slug: s, name: e.nombre, area: e.cat, kind: 'cat', dept: DEPTS[e.dept] || e.dept, sample: e.muestra, method: e.tecnica, delivery: e.entrega,
-        processing: e.procesamiento, conditions: e.condicion, obs: e.observaciones, description: e.descripcion, code: e.codigo, cups: e.cups,
-        stability: (e.estabilidad || []).map((x: any) => ({ tipo: x.tipo, ambiente: x.ambiente, refrigerada: x.refrigerada, congelada: x.congelada })) });
-    }
-    cache = out; return out;
-  }
+  // Portafolio público = catálogo publicable de la API (data/catalogo.json). Los exámenes de Functional Insights
+  // son de acceso restringido (QR) en el sitio actual: no se publican salvo INCLUDE_FUNCTIONAL=1.
   const fp = path.join(root, 'data/funcionales.json');
-  if (fs.existsSync(fp)) {
+  if (process.env.INCLUDE_FUNCTIONAL && fs.existsSync(fp)) {
     for (const e of JSON.parse(fs.readFileSync(fp, 'utf8'))) {
       used.add(e.id);
       out.push({ slug: e.id, name: e.name, area: e.specialty, kind: 'func', sample: e.sampleType, method: e.methodology, prep: e.timing,
