@@ -1,20 +1,29 @@
 import type { Lang } from './site';
 type L = { es: string; en: string };
 
-export type Sede = { slug: string; name: string; city: string; addr: string; place: L; hours: { es: string[]; en: string[] }; coords: string; img: string };
+export type Sede = { slug: string; name: string; city: string; addr: string; place: L; hours: { es: string[]; en: string[] }; coords: string; img: string; dept: string };
 export const SEDES: Sede[] = [
   { slug: 'ciudad-del-rio', name: 'Ciudad del Río', city: 'Medellín', addr: 'Cra. 48 #19A-40, Torre Médica, Consultorio 1304', place: { es: 'Torre Médica Ciudad del Río · El Poblado, Medellín', en: 'Torre Médica Ciudad del Río · El Poblado, Medellín' },
-    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.223214,-75.574883', img: '/img/sedes/ciudad-del-rio.webp' },
+    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.223214,-75.574883', img: '/img/sedes/ciudad-del-rio.webp', dept: 'antioquia' },
   { slug: 'envigado', name: 'Envigado', city: 'Envigado', addr: 'Cra. 48 #32B Sur-30, Clínica Nova, Piso 4', place: { es: 'Clínica Nova · Envigado', en: 'Clínica Nova · Envigado' },
-    hours: { es: ['Lun–Vie 6:30 am – 6:00 pm', 'Sáb 6:30 am – 2:00 pm', 'Dom y festivos 7:00 am – 2:00 pm'], en: ['Mon–Fri 6:30 am – 6:00 pm', 'Sat 6:30 am – 2:00 pm', 'Sun & holidays 7:00 am – 2:00 pm'] }, coords: '6.176568,-75.590055', img: '/img/sedes/envigado.webp' },
+    hours: { es: ['Lun–Vie 6:30 am – 6:00 pm', 'Sáb 6:30 am – 2:00 pm', 'Dom y festivos 7:00 am – 2:00 pm'], en: ['Mon–Fri 6:30 am – 6:00 pm', 'Sat 6:30 am – 2:00 pm', 'Sun & holidays 7:00 am – 2:00 pm'] }, coords: '6.176568,-75.590055', img: '/img/sedes/envigado.webp', dept: 'antioquia' },
   { slug: 'el-tesoro', name: 'El Tesoro', city: 'Medellín', addr: 'Carrera 25A #1A Sur-45, Torre Médica 2, Consultorio 1645', place: { es: 'Centro Comercial El Tesoro · Medellín', en: 'El Tesoro Mall · Medellín' },
-    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.197772,-75.557264', img: '/img/sedes/el-tesoro.webp' },
-  { slug: 'belen', name: 'Belén', city: 'Medellín', addr: 'Calle 31A #65F-110, Belén Fátima', place: { es: 'Belén Fátima · Medellín', en: 'Belén Fátima · Medellín' },
-    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.237192,-75.587239', img: '/img/sedes/belen.webp' },
+    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.197772,-75.557264', img: '/img/sedes/el-tesoro.webp', dept: 'antioquia' },
+  { slug: 'belen', name: 'Belén', city: 'Medellín', addr: 'Carrera 66B #32C-18, Belén Fátima', place: { es: 'Belén Fátima · Medellín', en: 'Belén Fátima · Medellín' },
+    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.234421,-75.587345', img: '/img/sedes/belen.webp', dept: 'antioquia' },
+  { slug: 'salud-vegas', name: 'Salud Vegas', city: 'Medellín', addr: 'Calle 2 Sur #46-116, Local 166', place: { es: 'Torre Médica Salud Vegas · Medellín', en: 'Torre Médica Salud Vegas · Medellín' },
+    hours: { es: ['Lun–Vie 6:30 am – 4:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 4:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.203904,-75.576873', img: '/img/sedes/ciudad-del-rio.webp', dept: 'antioquia' },
   { slug: 'rionegro', name: 'Rionegro', city: 'Rionegro', addr: 'Vía Llanogrande, Mall Portanova Center, Km 2, Local 101', place: { es: 'Rionegro · Antioquia', en: 'Rionegro · Antioquia' },
-    hours: { es: ['Lun–Vie 6:30 am – 2:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 2:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.154318,-75.435434', img: '/img/sedes/rionegro.webp' },
+    hours: { es: ['Lun–Vie 6:30 am – 2:00 pm', 'Sáb 6:30 am – 12:00 pm'], en: ['Mon–Fri 6:30 am – 2:00 pm', 'Sat 6:30 am – 12:00 pm'] }, coords: '6.154318,-75.435434', img: '/img/sedes/rionegro.webp', dept: 'antioquia' },
   { slug: 'llanogrande', name: 'Llanogrande', city: 'Rionegro', addr: 'Clínica Llanogrande, Local 9, Vereda Chipre', place: { es: 'Rionegro · Antioquia', en: 'Rionegro · Antioquia' },
-    hours: { es: ['Lun–Sáb 7:00 am – 11:00 am'], en: ['Mon–Sat 7:00 am – 11:00 am'] }, coords: '6.132101,-75.395633', img: '/img/sedes/llanogrande.webp' },
+    hours: { es: ['Lun–Sáb 7:00 am – 11:00 am'], en: ['Mon–Sat 7:00 am – 11:00 am'] }, coords: '6.132101,-75.395633', img: '/img/sedes/llanogrande.webp', dept: 'antioquia' },
+];
+export const DEPARTMENTS: { key: string; name: string; city: string }[] = [
+  { key: 'antioquia', name: 'Antioquia', city: 'Medellín, Envigado y Rionegro' },
+  { key: 'cundinamarca', name: 'Cundinamarca', city: 'Bogotá' },
+  { key: 'valle', name: 'Valle del Cauca', city: 'Cali' },
+  { key: 'santander', name: 'Santander', city: 'Bucaramanga' },
+  { key: 'risaralda', name: 'Risaralda', city: 'Pereira' },
 ];
 export const SOON_SEDE = { name: 'Pereira', city: 'Risaralda', label: { es: 'Próximamente', en: 'Coming soon' }, text: { es: 'Muy pronto abrimos nuestra sede en Pereira.', en: 'Our Pereira site is opening soon.' }, note: { es: 'Escríbenos y te avisamos cuando abra', en: 'Message us and we will let you know when it opens' } };
 export const PROCESSING = { es: 'Sede de procesamiento: Cra. 48 #32B Sur-30, Clínica Nova, piso 4, Envigado', en: 'Processing site: Cra. 48 #32B Sur-30, Clínica Nova, 4th floor, Envigado' };

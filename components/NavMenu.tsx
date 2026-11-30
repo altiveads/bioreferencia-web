@@ -9,6 +9,7 @@ const order = ['servicios', 'pacientes', 'nosotros'];
 function Row({ it, i, act, on }: { it: NavItem; i: number; act?: boolean; on?: () => void }) {
   const inner = (<><b>{it.label}</b><small>{it.desc}</small></>);
   const cls = `mi${act ? ' act' : ''}`; const st = { ['--i' as any]: i } as React.CSSProperties;
+  if (it.pay) return <a className={cls} style={st} href="#pago" data-pay-open data-track="pay_click" data-place="nav" onMouseEnter={on} onFocus={on}>{inner}</a>;
   return it.ext
     ? <a className={cls} style={st} href={it.href} target="_blank" rel="noopener" onMouseEnter={on} onFocus={on} data-track={it.href.includes('pago') ? 'pay_click' : 'results_click'} data-place="nav">{inner}</a>
     : <Link className={cls} style={st} href={it.href} onMouseEnter={on} onFocus={on}>{inner}</Link>;
@@ -83,7 +84,7 @@ export function NavMenu({ groups, active }: { groups: NavGroup[]; active: string
               <>
                 <div className="stg grid grid-cols-2 gap-3.5">
                   {g.items.slice(0, 2).map((it, i) => (
-                    <a key={it.href} href={it.href} target="_blank" rel="noopener" style={{ ['--i' as any]: i } as React.CSSProperties} data-track={i ? 'pay_click' : 'results_click'} data-place="nav"
+                    <a key={it.href} href={it.href} {...(it.pay ? { 'data-pay-open': true } : { target: '_blank', rel: 'noopener' })} style={{ ['--i' as any]: i } as React.CSSProperties} data-track={i ? 'pay_click' : 'results_click'} data-place="nav"
                       className={`big ${i ? 'pay' : 'res2'}`}><div><b>{it.label}</b><small>{it.desc}</small></div><span className="ar">{i ? '→' : '→'}</span></a>
                   ))}
                 </div>

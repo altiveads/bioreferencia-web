@@ -8,7 +8,8 @@ import { ExamSearch } from '@/components/ExamSearch';
 import { ScrollStory } from '@/components/ScrollStory';
 import { SITE, waLink, type Lang } from './site';
 import { T } from './i18n';
-import { SEDES, CONVENIOS, FAQS, DOM_STEPS, REF_STEPS, PROCESSING, SOON_SEDE, mapsUrl, type Sede } from './data';
+import { DeptTabs } from '@/components/DeptTabs';
+import { SEDES, DEPARTMENTS, CONVENIOS, FAQS, DOM_STEPS, REF_STEPS, PROCESSING, SOON_SEDE, mapsUrl, type Sede } from './data';
 import { allExams, examBySlug, type Exam } from './exams';
 import { posts, type Post } from './blog';
 
@@ -123,12 +124,12 @@ export function Home({ lang }: { lang: Lang }) {
   );
 }
 
-export function SedeGrid({ lang, skip, h = 'h3' }: { lang: Lang; skip?: string; h?: 'h2' | 'h3' }) {
+export function SedeGrid({ lang, skip, h = 'h3', dept }: { lang: Lang; skip?: string; h?: 'h2' | 'h3'; dept?: string }) {
   const H = h;
   const t = T(lang).sedes; const p = pre(lang);
   return (
     <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {SEDES.filter((s) => s.slug !== skip).map((s, i) => (
+      {SEDES.filter((s) => s.slug !== skip && (!dept || s.dept === dept)).map((s, i) => (
         <li key={s.slug} className="card overflow-hidden">
           <Link href={`${p}/sedes/${s.slug}/`} aria-label={`${t.view} ${s.name}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -145,24 +146,6 @@ export function SedeGrid({ lang, skip, h = 'h3' }: { lang: Lang; skip?: string; 
           </div>
         </li>
       ))}
-      {!skip && (
-        <li className="card soon-card overflow-hidden" aria-label={`${SOON_SEDE.name} — ${SOON_SEDE.label[lang]}`}>
-          <div className="soon-media flex h-44 w-full items-center justify-center">
-            <I.MapPin size={44} className="soon-pin" aria-hidden />
-          </div>
-          <div className="p-5">
-            <div className="flex items-center gap-3">
-              <H className="text-xl font-medium">{SOON_SEDE.name}</H>
-              <span className="soon-badge">{SOON_SEDE.label[lang]}</span>
-            </div>
-            <p className="mt-1 flex gap-2 text-sm text-on-variant"><I.MapPin size={16} className="mt-0.5 shrink-0" aria-hidden />{SOON_SEDE.city}</p>
-            <p className="mt-1 text-sm text-on-variant">{SOON_SEDE.text[lang]}</p>
-            <div className="mt-4">
-              <a href={waLink(lang === 'es' ? 'Hola, quiero que me avisen cuando abra la sede de BioReferencia en Pereira.' : 'Hello, please let me know when the BioReferencia Pereira site opens.')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="sede_pereira_soon" className="soon-link rounded-full bg-surface-high px-4 py-2 text-sm">{SOON_SEDE.note[lang]}</a>
-            </div>
-          </div>
-        </li>
-      )}
     </ul>
   );
 }
@@ -201,6 +184,15 @@ export function ExamPage({ lang, exam }: { lang: Lang; exam: Exam }) {
         <div className="mt-12 grid gap-8 lg:grid-cols-3">
           <div className="space-y-10 lg:col-span-2">
             {exam.description && <section><h2 className="h2">{t.about}</h2><p className="mt-3 text-lg leading-relaxed text-on-variant">{exam.description}</p></section>}
+            {exam.obs && <section><h2 className="h2">{lang === 'es' ? 'Observaciones' : 'Notes'}</h2><p className="mt-3 text-lg leading-relaxed text-on-variant">{exam.obs}</p></section>}
+            {exam.stability && exam.stability.length > 0 && (
+              <section><h2 className="h2">{lang === 'es' ? 'Estabilidad de la muestra' : 'Sample stability'}</h2>
+                <div className="mt-4 overflow-x-auto"><table className="w-full min-w-[480px] text-left text-sm">
+                  <thead><tr className="text-on-variant"><th className="py-2 pr-4 font-medium">{lang === 'es' ? 'Muestra' : 'Sample'}</th><th className="py-2 pr-4 font-medium">{lang === 'es' ? 'Ambiente' : 'Room temp.'}</th><th className="py-2 pr-4 font-medium">{lang === 'es' ? 'Refrigerada' : 'Refrigerated'}</th><th className="py-2 font-medium">{lang === 'es' ? 'Congelada' : 'Frozen'}</th></tr></thead>
+                  <tbody className="divide-y divide-outline-variant/40">{exam.stability.map((x) => <tr key={x.tipo}><td className="py-3 pr-4">{x.tipo}</td><td className="py-3 pr-4">{x.ambiente === '*' ? '—' : x.ambiente}</td><td className="py-3 pr-4">{x.refrigerada === '*' ? '—' : x.refrigerada}</td><td className="py-3">{x.congelada === '*' ? '—' : x.congelada}</td></tr>)}</tbody>
+                </table></div>
+              </section>
+            )}
             {exam.purpose && <section><h2 className="h2">{t.purpose}</h2><p className="mt-3 text-lg leading-relaxed text-on-variant">{exam.purpose}</p></section>}
             {exam.importance && (
               <section><h2 className="h2">{t.why}</h2>
@@ -229,7 +221,7 @@ export function ExamPage({ lang, exam }: { lang: Lang; exam: Exam }) {
               <dl className="mt-2 divide-y divide-outline-variant/40 text-sm">
                 <Row k={t.sample} v={exam.sample} /><Row k={t.method} v={exam.method} /><Row k={t.container} v={exam.container} /><Row k={t.prep} v={exam.prep} />
                 <Row k={t.delivery} v={exam.delivery} /><Row k={t.conditions} v={exam.conditions} /><Row k={t.prereq} v={exam.prereq} /><Row k={t.docs} v={exam.docs} />
-                <Row k={t.code} v={exam.code} /><Row k="CUPS" v={exam.cups} />
+                <Row k={lang === 'es' ? 'Departamento' : 'Region'} v={exam.dept} /><Row k={lang === 'es' ? 'Procesamiento' : 'Processing days'} v={exam.processing} /><Row k={t.code} v={exam.code} /><Row k="CUPS" v={exam.cups} />
               </dl>
               <p className="mt-4 text-xs text-on-variant">{t.price_note}</p>
             </div>
@@ -299,12 +291,25 @@ export function Convenios({ lang }: { lang: Lang }) {
 
 /* ---------- SEDES ---------- */
 export function SedesIndex({ lang }: { lang: Lang }) {
-  const t = T(lang).sedes;
+  const t = T(lang).sedes; const es = lang === 'es';
+  const tabs = DEPARTMENTS.map((d) => ({ key: d.key, name: d.name, count: SEDES.filter((s) => s.dept === d.key).length }));
+  const panels = DEPARTMENTS.map((d) => SEDES.some((s) => s.dept === d.key) ? <SedeGrid key={d.key} lang={lang} h="h2" dept={d.key} /> : (
+    <div key={d.key} className="card soon-card flex flex-col items-start gap-3 p-8 md:flex-row md:items-center md:gap-6">
+      <div className="soon-media flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl"><I.MapPin size={36} className="soon-pin" aria-hidden /></div>
+      <div className="flex-1">
+        <div className="flex flex-wrap items-center gap-3"><h2 className="text-xl font-medium">{d.name}</h2><span className="soon-badge">{SOON_SEDE.label[lang]}</span></div>
+        <p className="mt-1 text-on-variant">{es ? `Próximamente tendremos sedes en ${d.city}.` : `We will soon have sites in ${d.city}.`}</p>
+      </div>
+      <a href={waLink(es ? `Hola, quiero que me avisen cuando abra una sede de BioReferencia en ${d.name}.` : `Hello, please let me know when a BioReferencia site opens in ${d.name}.`)} target="_blank" rel="noopener" data-track="whatsapp_click" data-place={`sede_soon_${d.key}`} className="soon-link rounded-full bg-surface-high px-5 py-2.5 text-sm font-medium">{es ? 'Notificarme' : 'Notify me'}</a>
+    </div>
+  ));
   return (
     <>
       <Crumbs lang={lang} items={[{ name: T(lang).nav.sites, href: '/sedes/' }]} />
-      <section className="container-x py-10"><h1 className="h1">{t.h1}</h1><p className="lead mt-4">{t.sub}</p><div className="mt-10"><SedeGrid lang={lang} h="h2" /></div>
-        <p className="mt-8 text-sm text-on-variant">{PROCESSING[lang]}</p><p className="mt-1 text-sm text-on-variant">{t.soon}</p></section>
+      <section className="container-x py-10"><h1 className="h1">{t.h1}</h1><p className="lead mt-4">{t.sub}</p>
+        <p className="mt-2 text-on-variant">{es ? 'Selecciona tu departamento para ver las sedes disponibles.' : 'Choose your region to see the available sites.'}</p>
+        <div className="mt-8"><DeptTabs tabs={tabs} panels={panels} label={es ? 'Departamentos' : 'Regions'} /></div>
+        <p className="mt-8 text-sm text-on-variant">{PROCESSING[lang]}</p></section>
       <CtaBand lang={lang} title={T(lang).home.cta_h} text={T(lang).home.cta_p} msg={lang === 'es' ? 'Hola, quiero agendar una cita en una sede de BioReferencia.' : 'Hello, I want to book an appointment at a BioReferencia site.'} place="sedes_cta" />
       <Json data={SEDES.map((s) => sedeLd(s, lang))} />
     </>
@@ -375,13 +380,43 @@ export function FaqPage({ lang }: { lang: Lang }) {
   );
 }
 export function About({ lang }: { lang: Lang }) {
-  const t = T(lang).about;
+  const t = T(lang).about as any;
   return (
     <>
       <Crumbs lang={lang} items={[{ name: lang === 'es' ? 'Quiénes somos' : 'About us', href: '/quienes-somos/' }]} />
-      <section className="container-x max-w-4xl py-10"><h1 className="h1">{t.h1}</h1><p className="lead mt-4">{t.p1}</p>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">{t.pillars.map(([a, b], i) => <div key={a} className="card p-6"><span className="text-sm font-bold text-primary">0{i + 1}</span><h2 className="mt-2 text-xl font-medium">{a}</h2><p className="mt-2 text-sm text-on-variant">{b}</p></div>)}</div>
-        <h2 className="h2 mt-12">{t.purpose_h}</h2><p className="lead mt-2">{t.purpose}</p><h2 className="h2 mt-8">{t.mission_h}</h2><p className="lead mt-2">{t.mission}</p></section>
+      <section className="container-x max-w-4xl py-10"><h1 className="h1">{t.h1}</h1><p className="lead mt-4">{t.p1}</p></section>
+
+      <section className="container-x max-w-4xl py-8">
+        <div className="card p-8 md:p-10">
+          <h2 className="h2">{t.model_h}</h2>
+          <p className="lead mt-3">{t.model_p1}</p>
+          <p className="mt-3 text-lg leading-relaxed text-on-variant">{t.model_p2}</p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">{t.model_pts.map((x: string) => <li key={x} className="flex items-center gap-2 rounded-2xl bg-surface-high px-4 py-3 text-sm font-medium"><I.Check size={16} className="shrink-0 text-primary" aria-hidden />{x}</li>)}</ul>
+        </div>
+      </section>
+
+      <section className="container-x max-w-4xl py-8">
+        <h2 className="h2">{t.pillars_h}</h2><p className="mt-2 max-w-3xl text-on-variant">{t.pillars_p}</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">{t.pillars.map(([a, b]: string[], i: number) => <div key={a} className="card p-6"><span className="text-sm font-bold text-primary">0{i + 1}</span><h3 className="mt-2 text-xl font-medium">{a}</h3><p className="mt-2 text-sm text-on-variant">{b}</p></div>)}</div>
+      </section>
+
+      <section className="container-x max-w-4xl py-8">
+        <h2 className="h2">{t.purpose_h}</h2><p className="lead mt-2 text-primary">{t.purpose}</p>
+        <p className="mt-4 text-lg leading-relaxed text-on-variant">{t.purpose_p2}</p>
+        <p className="mt-3 text-lg leading-relaxed text-on-variant">{t.purpose_p3}</p>
+      </section>
+
+      <section className="container-x max-w-4xl py-8">
+        <h2 className="h2">{t.attrs_h}</h2><p className="mt-2 max-w-3xl text-on-variant">{t.attrs_p}</p>
+        <ul className="mt-6 flex flex-wrap gap-3">{t.attrs.map((x: string) => <li key={x} className="rounded-full border border-outline-variant bg-surface-high/60 px-5 py-2.5 font-medium">{x}</li>)}</ul>
+      </section>
+
+      <section className="container-x max-w-4xl py-8">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="card p-8"><h2 className="h2">{t.mission_h}</h2><p className="mt-3 text-lg leading-relaxed text-on-variant">{t.mission}</p></div>
+          <div className="card p-8"><h2 className="h2">{t.vision_h}</h2><p className="mt-3 text-lg leading-relaxed text-on-variant">{t.vision}</p></div>
+        </div>
+      </section>
       <CtaBand lang={lang} title={T(lang).home.cta_h} text={T(lang).home.cta_p} msg={lang === 'es' ? 'Hola, quiero información sobre mis exámenes.' : 'Hello, I would like information about my tests.'} place="about_cta" />
     </>
   );

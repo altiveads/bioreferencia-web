@@ -25,7 +25,7 @@ export function Header({ lang, path }: { lang: Lang; path: string }) {
           <Link href={alt} hrefLang={lang === 'es' ? 'en' : 'es'} aria-label={t.lang_label} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white/10 px-3 text-sm font-medium hover:bg-white/20 transition-colors">
             <I.Languages size={16} aria-hidden /> {t.lang_short}
           </Link>
-          <a href={SITE.pay} target="_blank" rel="noopener" data-track="pay_click" data-place="header" className="hidden md:inline-flex items-center h-10 rounded-full bg-white/10 px-4 text-sm font-medium hover:bg-white/20 transition-colors">{lang === 'es' ? 'Pagar' : 'Pay'}</a>
+          <a href="#pago" data-pay-open data-track="pay_click" data-place="header" className="hidden md:inline-flex items-center h-10 rounded-full bg-white/10 px-4 text-sm font-medium hover:bg-white/20 transition-colors">{lang === 'es' ? 'Pagar' : 'Pay'}</a>
           <a href={waLink(lang === 'es' ? 'Hola, quiero información sobre mis exámenes.' : 'Hello, I would like information about my tests.')} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="header"
             className="hidden sm:inline-flex items-center gap-2 rounded-full px-4 2xl:px-5 h-10 font-semibold" style={{ background: '#25D366', color: '#0b1f14' }}>
             <I.MessageCircle size={18} aria-hidden /> {t.wa_short}

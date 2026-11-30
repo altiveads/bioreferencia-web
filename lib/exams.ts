@@ -7,6 +7,7 @@ export type Exam = {
   sample?: string; method?: string; prep?: string; delivery?: string; container?: string; purpose?: string;
   conditions?: string; prereq?: string; docs?: string; code?: string; cups?: string; synonyms?: string[];
   description?: string; importance?: { items: string[]; note?: string }; convRange?: string; convText?: string; funcText?: string;
+  dept?: string; processing?: string; obs?: string; stability?: { tipo: string; ambiente: string; refrigerada: string; congelada: string }[];
   levels?: Level[]; related?: string[]; note?: string; refs?: string[]; factors?: string[]; fullName?: string;
 };
 const slugify = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
@@ -31,11 +32,24 @@ const clean = (s?: string | null) => (s ? s.replace(/\s+/g, ' ').trim() || undef
 // Quita notas internas del equipo (no deben publicarse)
 const scrub = (v?: string) => v ? v.split(/(?<=\.)\s+/).filter((x) => !/Nota interna|hoja fuente|suministrad|simulador interactivo/i.test(x)).join(' ').trim() || undefined : undefined;
 let cache: Exam[] | null = null;
+export const DEPTS: Record<string, string> = { antioquia: 'Antioquia', valle: 'Valle del Cauca' };
 export function allExams(): Exam[] {
   if (cache) return cache;
   const root = process.cwd();
   const out: Exam[] = [];
   const used = new Set<string>();
+  // Portafolio público = solo lo que está visible en el sitio actual (data/portafolio.json).
+  // Para volver al catálogo completo (API + funcionales) define FULL_CATALOG=1 al compilar.
+  const vp = path.join(root, 'data/portafolio.json');
+  if (!process.env.FULL_CATALOG && fs.existsSync(vp)) {
+    for (const e of JSON.parse(fs.readFileSync(vp, 'utf8'))) {
+      let s = slugify(e.nombre); if (used.has(s)) s = `${s}-${slugify(DEPTS[e.dept] || e.dept)}`; used.add(s);
+      out.push({ slug: s, name: e.nombre, area: e.cat, kind: 'cat', dept: DEPTS[e.dept] || e.dept, sample: e.muestra, method: e.tecnica, delivery: e.entrega,
+        processing: e.procesamiento, conditions: e.condicion, obs: e.observaciones, description: e.descripcion, code: e.codigo, cups: e.cups,
+        stability: (e.estabilidad || []).map((x: any) => ({ tipo: x.tipo, ambiente: x.ambiente, refrigerada: x.refrigerada, congelada: x.congelada })) });
+    }
+    cache = out; return out;
+  }
   const fp = path.join(root, 'data/funcionales.json');
   if (fs.existsSync(fp)) {
     for (const e of JSON.parse(fs.readFileSync(fp, 'utf8'))) {

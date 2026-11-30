@@ -1,6 +1,6 @@
 import { SITE, type Lang } from './site';
 
-export type NavItem = { label: string; desc: string; href: string; ext?: boolean };
+export type NavItem = { label: string; desc: string; href: string; ext?: boolean; pay?: boolean };
 export type NavGroup =
   | { key: string; label: string; href: string }
   | { key: string; label: string; kind: 'servicios' | 'pacientes' | 'nosotros'; items: NavItem[]; eyebrow?: string };
@@ -21,7 +21,7 @@ export const navModel = (lang: Lang): NavGroup[] => {
     ] },
     { key: 'pacientes', label: x('Pacientes', 'Patients'), kind: 'pacientes', items: [
       { label: x('Consulta tus resultados', 'Check your results'), desc: x('Con tu número de documento, desde cualquier dispositivo', 'With your ID number, from any device'), href: SITE.results, ext: true },
-      { label: x('Paga en línea', 'Pay online'), desc: x('PSE y tarjetas de crédito o débito, de forma segura', 'PSE and credit or debit cards, securely'), href: SITE.pay, ext: true },
+      { label: x('Paga en línea', 'Pay online'), desc: x('PSE, tarjetas o código QR, de forma segura', 'PSE, cards or QR code, securely'), href: '#pago', pay: true },
       { label: x('Convenios', 'Insurers'), desc: x('Aseguradoras y medicina prepagada', 'Insurance and prepaid health plans'), href: `${p}/convenios/` },
       { label: x('Preguntas frecuentes', 'FAQ'), desc: x('Preparación, tiempos y resultados', 'Preparation, timing and results'), href: `${p}/preguntas-frecuentes/` },
       { label: 'PQRSF', desc: x('Peticiones, quejas, reclamos y sugerencias', 'Requests, complaints and suggestions'), href: `${p}/pqrsf/` },

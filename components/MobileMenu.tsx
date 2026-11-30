@@ -32,7 +32,9 @@ export function MobileMenu({ groups, menu, close, call, tel, wa, waLabel, placeh
             <div key={g.key} className={`acc${acc === g.key ? ' o' : ''}`}>
               <button type="button" aria-expanded={acc === g.key} onClick={() => setAcc(acc === g.key ? null : g.key)}>{g.label}<i className="car" aria-hidden /></button>
               <div className="ab"><div>
-                {g.items.map((it) => it.ext
+                {g.items.map((it) => it.pay
+                  ? <a key={it.href} href="#pago" data-pay-open data-track="pay_click" data-place="mobile_menu" onClick={go} className="mi"><b style={{ fontSize: 16 }}>{it.label}</b><small>{it.desc}</small></a>
+                  : it.ext
                   ? <a key={it.href} href={it.href} target="_blank" rel="noopener" onClick={go} className="mi"><b style={{ fontSize: 16 }}>{it.label}</b><small>{it.desc}</small></a>
                   : <Link key={it.href} href={it.href} onClick={go} className="mi"><b style={{ fontSize: 16 }}>{it.label}</b><small>{it.desc}</small></Link>)}
                 <div className="h-3" />
@@ -44,7 +46,7 @@ export function MobileMenu({ groups, menu, close, call, tel, wa, waLabel, placeh
           <a href={`tel:${tel}`} className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-base"><I.Phone size={18} aria-hidden /> {call}</a>
         </div>
         <div className="flex flex-none gap-3 border-t border-outline-variant/50 px-6 pb-6 pt-4">
-          <a href={SITE.pay} target="_blank" rel="noopener" data-track="pay_click" data-place="mobile_menu" className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-white/10 font-medium">{pay}</a>
+          <a href="#pago" data-pay-open data-track="pay_click" data-place="mobile_menu" onClick={go} className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-white/10 font-medium">{pay}</a>
           <a href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-place="mobile_menu" className="inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-full font-semibold" style={{ background: '#25D366', color: '#0b1f14' }}><I.MessageCircle size={18} aria-hidden /> {waLabel}</a>
         </div>
       </div>

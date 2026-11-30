@@ -3,6 +3,7 @@ import { Footer } from './Footer';
 import { StickyBar } from './StickyBar';
 import { Tracker } from './Tracker';
 import { Reveal } from './Reveal';
+import { PayModal } from './PayModal';
 import { T } from '@/lib/i18n';
 import type { Lang } from '@/lib/site';
 
@@ -15,6 +16,7 @@ export function Shell({ lang, path, stickyMsg, children }: { lang: Lang; path: s
       <StickyBar lang={lang} msg={stickyMsg} />
       <Tracker />
       <Reveal />
+      <PayModal lang={lang} />
     </>
   );
 }
